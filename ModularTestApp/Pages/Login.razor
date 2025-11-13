@@ -1,0 +1,29 @@
+﻿@page "/login"
+@using Microsoft.AspNetCore.Components.Forms
+<h3>Login</h3>
+
+<EditForm Model="@loginModel" OnValidSubmit="HandleLogin">
+    <InputText id="username" @bind-Value="loginModel.Username" placeholder="Username" />
+    <InputText id="password" @bind-Value="loginModel.Password" type="password" placeholder="Password" />
+    <button type="submit">Login</button>
+</EditForm>
+
+@code {
+    private LoginModel loginModel = new();
+
+    private void HandleLogin()
+    {
+        if (loginModel.Username == "testuser" && loginModel.Password == "password123")
+        {
+            NavigationManager?.NavigateTo("/dashboard");
+        }
+    }
+
+    public class LoginModel
+    {
+        public string Username { get; set; } = string.Empty;
+        public string Password { get; set; } = string.Empty;
+    }
+
+    [Inject] NavigationManager? NavigationManager { get; set; }
+}
